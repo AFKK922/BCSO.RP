@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BCSO Procédures</title>
+<style>
+:root {
+    --panel-opacity:80%;
+    --beige:#D1B888; --beige-dim:rgba(206,179,124,0.25); --beige-strong:#B99F70;
+    --bg:#f2e9da; --card:#fff7ed; --card2:#f4ede2; --surface:#fff8f0; --surface-strong:#f4ede2; --surface-soft:rgba(255,255,255,0.80);
+    --border2:rgba(95,72,44,0.12); --text:#483a27; --text-muted:#796d5d;
+    --danger:#b74f3d; --green:#647561; --blue:#5d7f9e; --orange:#b87f3f;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;min-height:100%;font-family:Inter,system-ui,Arial,Helvetica,sans-serif;background:radial-gradient(circle at top,rgba(225,211,179,0.40),transparent 35%),linear-gradient(180deg,#f7efe4 0%,#e8dac4 100%);color:var(--text);}
+body{display:flex;justify-content:center;align-items:center;padding:24px;min-height:100vh;}
+body,body *{cursor:url("./curseur.png") 1 1,auto!important;}
+button,.btn,a,[role="button"],.collapse-header,.table-row,.table-row label,input[type="checkbox"],select,.search-clear,.settings-range{cursor:url("./curseur.png") 16 17,url("./curseur.png") 1 1,pointer!important;}
+input[type="text"],input[type="search"],input[type="number"],textarea,[contenteditable="true"]{cursor:text!important;}
+body.dark-theme{background-image:linear-gradient(90deg,rgba(7,7,7,0.78) 0%,rgba(7,7,7,0.48) 18%,rgba(7,7,7,0.14) 50%,rgba(7,7,7,0.48) 82%,rgba(7,7,7,0.78) 100%),url("./wide_dark_cinematic_gold_brown_sheriff_themed_b.png");background-position:center;background-size:cover;background-repeat:no-repeat;background-attachment:fixed;color:var(--text);}
+body.dark-theme, body.dark-theme .card, body.dark-theme .list-card, body.dark-theme .panel-card {--bg:#070707;--card:rgba(17,17,15,var(--panel-opacity));--card2:rgba(26,25,23,var(--panel-opacity));--surface:rgba(31,29,26,var(--panel-opacity));--surface-strong:rgba(35,33,29,var(--panel-opacity));--surface-soft:rgba(255,255,255,0.08);--text:#f5ebd9;--text-muted:#b8ab96;--beige:#d6c095;--beige-dim:rgba(214,192,149,0.18);--beige-strong:#c4aa76;--border2:rgba(255,255,255,0.10);--danger:#de6e52;--green:#8a9b7c;--blue:#7b9fbe;--orange:#c18f51;}
+.container{width:min(1140px,100%);max-width:1140px;}
+.card{background:var(--card);border:1px solid var(--border2);border-radius:24px;padding:24px;box-shadow:0 20px 35px rgba(66,57,41,0.12);}
+.header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px;}
+.header h1{font-size:30px;margin:0;color:var(--beige);letter-spacing:0.04em;}
+.bcso-clock{position:relative;margin-left:auto;min-width:184px;padding:10px 14px 10px 20px;border:1px solid rgba(185,159,112,0.35);border-radius:14px;background:var(--surface-soft);text-align:right;overflow:hidden;}
+.bcso-clock::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:2px;background:linear-gradient(180deg,transparent,var(--beige),transparent);}
+.bcso-clock::after{content:"";position:absolute;left:8px;top:8px;width:5px;height:5px;border-radius:50%;background:var(--beige);box-shadow:0 0 9px var(--beige);animation:bcso-clock-pulse 2.4s ease-in-out infinite;}
+.bcso-clock-time{color:var(--beige);font-size:clamp(1.2rem,2.4vw,1.6rem);font-weight:600;letter-spacing:.08em;line-height:1;font-variant-numeric:tabular-nums;}
+.bcso-clock-date{margin-top:5px;color:var(--text-muted);font-size:10px;letter-spacing:.06em;text-transform:capitalize;}
+@keyframes bcso-clock-pulse{0%,100%{opacity:.55;transform:scale(.88);}50%{opacity:1;transform:scale(1);}}
+.controls{display:flex;flex-wrap:wrap;gap:10px;flex:1;align-items:center;}
+.btn{padding:12px 18px;border-radius:14px;border:none;cursor:pointer;font-weight:700;font-size:13px;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s ease,background-color .2s ease,border-color .2s ease,opacity .2s ease;}
+.btn-gold{background:var(--beige);color:#2f2420;box-shadow:0 8px 20px rgba(69,50,28,0.10);}
+.btn-outline{background:var(--surface-soft);color:var(--text);border:1px solid var(--border2);}
+.btn-outline:hover,.btn-gold:hover{opacity:0.96;transform:translateY(-1px);}
+.btn-sm{padding:10px 14px;font-size:12px;}
+.search-box{position:relative;display:flex;flex:1;min-width:180px;align-items:center;transform:scale(.975,.985) translateY(1px);transition:transform .34s cubic-bezier(.2,.8,.2,1),filter .34s ease;z-index:1;}
+.search-box:focus-within{transform:scale(1.018) translateY(-1px);z-index:2;}
+.search-box input{width:100%;height:44px;padding:0 42px;border:1px solid rgba(185,159,112,0.28);border-radius:14px;background:var(--surface);box-shadow:0 5px 14px rgba(0,0,0,0.12);transition:background-color .2s ease,border-color .2s ease,box-shadow .2s ease;}
+.search-box input::placeholder{color:var(--text-muted);opacity:.78;}
+.search-box:hover input{border-color:rgba(214,192,149,0.62);box-shadow:0 7px 16px rgba(0,0,0,0.16);}
+.search-box:focus-within input{background:var(--surface-strong);border-color:var(--beige);box-shadow:0 0 0 2px rgba(214,192,149,0.16),0 0 17px rgba(214,192,149,0.2),0 9px 20px rgba(0,0,0,0.2);}
+.search-icon{position:absolute;left:14px;width:17px;height:17px;color:var(--beige-strong);pointer-events:none;transition:transform .2s ease,color .2s ease;}
+.search-box:focus-within .search-icon{color:var(--beige);transform:scale(1.08) rotate(-8deg);}
+.search-clear{position:absolute;right:9px;display:grid;place-items:center;width:27px;height:27px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--text-muted);font-size:20px;line-height:1;cursor:pointer;transition:background-color .18s ease,color .18s ease,transform .18s ease;}
+.search-clear:hover{background:rgba(214,192,149,0.16);color:var(--beige);transform:scale(1.08);}
+.search-clear:focus-visible{outline:2px solid var(--beige);outline-offset:2px;}
+.search-clear[hidden]{display:none;}
+.search-match{padding:0 2px;border-radius:3px;background:rgba(214,192,149,0.22);color:var(--beige);font-weight:700;}
+.search-empty{display:flex;min-height:180px;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:28px;text-align:center;color:var(--text-muted);animation:search-result-in .2s ease-out both;}
+.search-empty-icon{color:var(--beige);font-size:28px;line-height:1;}
+.search-empty strong{color:var(--text);font-size:14px;}
+.search-empty span:last-child{font-size:12px;}
+input,select,textarea{background:var(--surface);color:var(--text);border:1px solid var(--border2);border-radius:14px;padding:12px;font-size:14px;width:100%;outline:none;}
+input::placeholder,textarea::placeholder{color:var(--text-muted);}
+.grid{display:grid;grid-template-columns:1fr 420px;gap:18px;align-items:start;}
+.list-card, .panel-card{background:var(--card2);border:1px solid var(--border2);border-radius:22px;padding:18px;}
+.list-card{max-height:75vh;overflow:auto;}
+.table-row{display:flex;gap:12px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--border2);border-radius:12px;transition:background-color .2s ease,transform .2s ease,box-shadow .2s ease;}
+.table-row:hover{background:var(--surface-soft);transform:translateX(2px);}
+.table-row input[type=checkbox]{appearance:none;-webkit-appearance:none;width:20px;height:20px;flex:0 0 20px;margin:0;border:1.5px solid var(--text-muted);border-radius:6px;background:var(--surface);display:grid;place-content:center;cursor:pointer;transition:background-color .18s ease,border-color .18s ease,transform .18s ease;accent-color:var(--beige);}
+.table-row input[type=checkbox]::before{content:"";width:9px;height:5px;border:2px solid #2f2420;border-top:0;border-right:0;transform:rotate(-45deg) scale(0);transition:transform .16s ease;}
+.table-row input[type=checkbox]:checked{background:var(--beige);border-color:var(--beige);transform:scale(1.06);}
+.table-row input[type=checkbox]:checked::before{transform:rotate(-45deg) scale(1);}
+.table-row input[type=checkbox]:focus-visible,.collapse-header:focus-visible{outline:3px solid var(--blue);outline-offset:3px;}
+.table-row input[type=checkbox]:active{transform:scale(.92);}
+.table-row label{flex:1;min-width:0;cursor:pointer;}
+.table-row:last-child{border-bottom:none;}
+.table-row .meta{font-size:12px;color:var(--text-muted);margin-top:4px;}
+.collapse-header{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;margin-bottom:6px;border:1px solid var(--border2);border-radius:14px;cursor:pointer;background:var(--surface-soft);transition:background-color .22s ease,transform .22s cubic-bezier(.2,.8,.2,1),border-color .22s ease,box-shadow .22s ease;user-select:none;}
+.collapse-header:hover{background:var(--surface-strong);border-color:rgba(214,192,149,0.58);transform:translate(2px,-1px);box-shadow:0 7px 16px rgba(0,0,0,0.14);}
+.category-chevron{display:inline-block;transform:rotate(0deg);transition:transform .25s cubic-bezier(.2,.8,.2,1);}
+.collapse-header[aria-expanded=true] .category-chevron{transform:rotate(90deg);}
+.category-items{display:grid;grid-template-rows:1fr;transition:grid-template-rows .25s cubic-bezier(.2,.8,.2,1);}
+.category-items-inner{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-content:start;min-height:0;overflow:hidden;}
+.category-items-inner .table-row{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:start;gap:8px;padding:10px;border:1px solid var(--border2);border-radius:11px;background:var(--surface-soft);cursor:pointer;user-select:none;-webkit-user-select:none;transition:border-color .2s ease,background-color .2s ease,transform .2s ease,box-shadow .2s ease;}
+.category-items-inner .table-row *{user-select:none;-webkit-user-select:none;}
+.category-items-inner .table-row input:not([type=checkbox]),.category-items-inner .table-row select{user-select:text;-webkit-user-select:text;}
+.category-items-inner .table-row.is-selected{background:rgba(214,192,149,0.14)!important;border-color:var(--offense-category-color,rgba(214,192,149,0.72));box-shadow:0 3px 12px rgba(214,192,149,0.10);}
+.category-items-inner .table-row.is-selecting{animation:offense-select .22s cubic-bezier(.2,.8,.2,1) both;}
+.category-items-inner .table-row.is-deselecting{animation:offense-deselect .2s ease-out both;}
+.category-items-inner .table-row:hover{border-color:rgba(214,192,149,0.72);background:var(--surface-strong);transform:translateY(-2px) scale(1.012);box-shadow:0 8px 17px rgba(0,0,0,0.18),0 0 0 1px rgba(214,192,149,0.10);}
+.category-items-inner .table-row.is-selected:hover{background:rgba(214,192,149,0.19)!important;box-shadow:0 9px 18px rgba(0,0,0,0.18),0 0 12px rgba(214,192,149,0.18);}
+.category-items-inner .table-row input[type=checkbox]{margin-top:2px;}
+.category-items-inner .table-row input[type=checkbox]:checked::before{animation:checkbox-tick .18s cubic-bezier(.2,.8,.2,1) both;}
+.category-items-inner .table-row label{display:block;min-width:0;}
+.category-items-inner .table-row .meta{font-size:11px;line-height:1.35;}
+.category-items-inner .table-row input[type=checkbox]:checked~div{grid-column:1/-1;width:100%;min-width:0!important;justify-content:flex-start!important;}
+.category-group.is-collapsed .category-items{grid-template-rows:0fr;}
+.category-group.is-opening .category-items-inner{animation:category-reveal .24s ease-out both;}
+.category-group.is-opening .category-items-inner .table-row{animation:category-card-enter .18s ease-out both;animation-delay:var(--category-stagger,0ms);}
+.category-items-inner .table-row.search-result-enter{animation:search-result-in .18s ease-out both;}
+.table-row input[type=checkbox]:checked~label{animation:selection-in .24s ease-out both;}
+.badge-gold.selection-count-bounce{animation:selection-count-bounce .24s cubic-bezier(.2,.8,.2,1) both;}
+.panel-card .panel-group:first-child>div:nth-child(3) strong{display:inline-block;animation:amount-scroll-in .24s cubic-bezier(.2,.8,.2,1) both;}
+@keyframes selection-in{from{opacity:.55;transform:translateX(4px);}to{opacity:1;transform:translateX(0);}}
+@keyframes offense-select{0%{transform:scale(.985);box-shadow:0 0 0 rgba(214,192,149,0);background:var(--surface-soft);}65%{transform:scale(1.018);box-shadow:0 0 14px rgba(214,192,149,0.24);}100%{transform:scale(1);}}
+@keyframes offense-deselect{0%{transform:scale(1.012);background:rgba(214,192,149,0.17);border-color:rgba(214,192,149,0.72);box-shadow:0 0 12px rgba(214,192,149,0.18);}100%{transform:scale(1);background:var(--surface-soft);border-color:var(--border2);box-shadow:none;}}
+@keyframes checkbox-tick{0%{transform:rotate(-45deg) scale(0);}65%{transform:rotate(-45deg) scale(1.2);}100%{transform:rotate(-45deg) scale(1);}}
+@keyframes category-card-enter{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:translateY(0);}}
+@keyframes selection-count-bounce{0%{transform:scale(1);}45%{transform:scale(1.12) translateY(-2px);}100%{transform:scale(1);}}
+@keyframes amount-scroll-in{from{opacity:.35;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+@keyframes category-reveal{from{opacity:0;transform:translateY(-5px);}to{opacity:1;transform:translateY(0);}}
+@keyframes search-result-in{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+.card:not(.header)>div>.btn{position:relative;isolation:isolate;overflow:hidden;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s ease,filter .2s ease,outline-color .2s ease;}
+.card:not(.header)>div>.btn::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 28%,rgba(255,244,218,0.20) 50%,transparent 72%);transform:translateX(-120%);transition:transform .48s cubic-bezier(.2,.8,.2,1);}
+.card:not(.header)>div>.btn:hover{transform:translateY(-2px);box-shadow:0 9px 18px rgba(0,0,0,0.18),0 0 0 1px rgba(214,192,149,0.24);outline:1px solid rgba(214,192,149,0.38);}
+.card:not(.header)>div>.btn:hover::after{transform:translateX(120%);}
+.card:not(.header)>div>.btn:active{transform:translateY(0) scale(.97);transition-duration:.08s;}
+.card:not(.header)>div>.btn:focus-visible{outline:2px solid var(--beige);outline-offset:2px;}
+@media(prefers-reduced-motion:reduce){.table-row,.table-row input[type=checkbox],.collapse-header,.category-chevron,.category-items,.search-box,.search-box input,.search-icon,.search-clear,.card:not(.header)>div>.btn,.card:not(.header)>div>.btn::after{transition:none!important;}.category-group.is-opening .category-items-inner,.category-group.is-opening .category-items-inner .table-row,.table-row input[type=checkbox]:checked::before,.table-row input[type=checkbox]:checked~label,.bcso-clock::after,.search-result-enter,.search-empty,.is-selecting,.is-deselecting,.selection-count-bounce,.panel-card .panel-group:first-child>div:nth-child(3) strong{animation:none!important;}}
+.category-title{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;}
+.badge{padding:3px 10px;border-radius:999px;font-size:10px;font-weight:700;}
+.badge-gold{background:rgba(183,159,111,0.18);color:var(--beige);}
+.badge-blue{background:rgba(124,160,191,0.15);color:var(--blue);}
+.badge-orange{background:rgba(158,125,89,0.16);color:var(--orange);}
+.badge-danger{background:rgba(209,122,109,0.16);color:var(--danger);}
+.panel-card textarea{min-height:280px;line-height:1.75;letter-spacing:0.01em;resize:vertical;font-family:monospace;background:var(--surface-strong);color:var(--text);border:1px solid var(--border2);border-radius:14px;padding:16px;width:100%;}
+#proc-panel:has(#proc-tig-output) #proc-output{height:230px;min-height:230px;}
+html:has(#proc-tig-output),body:has(#proc-tig-output){overflow:hidden;}
+.panel-group{margin-bottom:18px;}
+.panel-group-title{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--beige);margin-bottom:10px;}
+.footer-note{position:fixed;left:16px;bottom:12px;font-size:11px;color:var(--text-muted);opacity:0.75;line-height:1.3;margin:0;pointer-events:none;}
+@media(max-width:1024px){.grid{grid-template-columns:1fr;}.category-items-inner{grid-template-columns:repeat(2,minmax(0,1fr));}}
+.modal { position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(15, 15, 15, 0.55); display: flex; justify-content: center; align-items: center; padding: 16px; }
+.modal-content { background: var(--card); border: 1px solid var(--border2); border-radius: 24px; padding: 28px; max-width: 760px; width: 100%; max-height: 85vh; overflow: auto; box-shadow: 0 24px 55px rgba(69,50,28,0.14); }
+.modal-content h2 { margin: 0 0 18px 0; color: var(--beige); }
+.modal-content pre { white-space: pre-wrap; color: var(--text); line-height: 1.95; font-size: 18px; letter-spacing: 0.02em; margin: 0; font-family:'Segoe UI',Arial,Helvetica,sans-serif; min-height:320px; }
+.modal-content button { margin-top: 22px; }
+.settings-modal{max-width:560px;}
+.settings-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px;}
+.settings-heading h2{margin:0;}
+.settings-heading .btn{margin:0;padding:8px 12px;}
+.settings-group+.settings-group{margin-top:24px;padding-top:22px;border-top:1px solid var(--border2);}
+.settings-label{display:block;font-size:13px;font-weight:700;letter-spacing:.04em;margin-bottom:10px;}
+.settings-opacity-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.settings-opacity-heading .settings-label{margin-bottom:10px;}
+.settings-opacity-actions{display:flex;align-items:center;gap:8px;}
+.settings-opacity-value{color:var(--beige);font-size:13px;font-variant-numeric:tabular-nums;}
+.settings-opacity-reset{min-height:32px!important;padding:7px 10px;font-size:11px;}
+.settings-range{appearance:none;-webkit-appearance:none;width:100%;height:7px;padding:0;border:0;border-radius:999px;background:var(--surface-strong);cursor:pointer;}
+.settings-range::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:18px;height:18px;border:2px solid var(--card);border-radius:50%;background:var(--beige);box-shadow:0 0 0 1px var(--beige-strong);}
+.settings-range::-moz-range-thumb{width:15px;height:15px;border:2px solid var(--card);border-radius:50%;background:var(--beige);box-shadow:0 0 0 1px var(--beige-strong);}
+.settings-range-limits{display:flex;justify-content:space-between;margin-top:6px;color:var(--text-muted);font-size:11px;}
+.settings-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.settings-options .btn{margin:0;min-height:44px;}
+.settings-options .btn[aria-pressed=true]{background:var(--beige);color:#2f2420;border-color:var(--beige);}
+.settings-status{min-height:18px;margin:18px 0 0;color:var(--text-muted);font-size:12px;line-height:1.5;}
+#snow-layer{position:fixed;inset:0;z-index:5;overflow:hidden;pointer-events:none;display:none;}
+.snowflake{position:absolute;top:-8px;left:var(--flake-x);width:var(--flake-size);height:var(--flake-size);border-radius:50%;background:rgba(239,243,246,0.62);box-shadow:0 0 5px rgba(225,232,238,0.3);animation:snowfall var(--flake-duration) linear var(--flake-delay) infinite;will-change:transform,opacity;}
+@keyframes snowfall{0%{transform:translate3d(0,-8vh,0);opacity:0;}10%{opacity:.65;}90%{opacity:.5;}100%{transform:translate3d(var(--flake-drift),110vh,0);opacity:0;}}
+@media(max-width:520px){.settings-modal{padding:20px;}.settings-options{grid-template-columns:1fr;}.bcso-clock{width:100%;}.category-items-inner{grid-template-columns:1fr;}}
+</style>
+</head>
+<body class="dark-theme">
+<div class="container">
+    <div class="card header">
+        <div>
+            <h1>BCSO Procédures</h1>
+        </div>
+        <div class="bcso-clock" role="timer" aria-label="Heure à Paris">
+            <div class="bcso-clock-time" id="bcso-clock-time"></div>
+            <div class="bcso-clock-date" id="bcso-clock-date"></div>
+        </div>
+    </div>
+    <div class="card" style="margin-top:16px;">
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+            <button class="btn btn-outline btn-sm" onclick="procSetTab('casier')">🗂️ Casier judiciaire</button>
+            <button class="btn btn-gold btn-sm" onclick="procSetTab('mandat')">📜 Mandat</button>
+            <div class="search-box">
+                <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"></circle><path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+                <input id="proc-search" type="text" aria-label="Rechercher une infraction" autocomplete="off" placeholder="Rechercher une infraction..." oninput="procSearch(this.value)" onkeydown="procHandleSearchKeydown(event,this)">
+                <button id="proc-search-clear" class="search-clear" type="button" aria-label="Effacer la recherche" title="Effacer la recherche" onclick="procClearSearch()" hidden>×</button>
+            </div>
+            <button class="btn btn-outline btn-sm" data-sound="menu-open" onclick="procShowMiranda()">📜 Droits Miranda</button>
+            <button class="btn btn-outline btn-sm" onclick="procReset()">🗑️ Reset</button>
+            <button class="btn btn-outline btn-sm" data-sound="menu-open" onclick="procOpenSettings()">⚙️ Paramètres</button>
+        </div>
+    </div>
+    <div class="grid" style="margin-top:16px;">
+        <div class="list-card" id="proc-list"></div>
+        <div class="panel-card" id="proc-panel"></div>
+    </div>
+</div>
+<div class="footer-note">Merci a Momo pour le site ! </div>
+<div id="snow-layer" aria-hidden="true"></div>
+<script>
+function esc(s){ const d=document.createElement('div'); d.textContent=String(s||''); return d.innerHTML; }
+function customAlert(title, msg){ alert(title + '\n\n' + msg); }
+const USM_OFFENSES = [
+{"nom":"Usage abusif du klaxon","amount":10000,"temps":0,"mode":"fixed","federale":false,"hasRec":false,"hasCmp":false,"qtyLbl":""},
+{"nom":"Stationnement gênant","amount":10000,"temps":0,"mode":"fixed","federale":false,"hasRec":false,"hasCmp":false,"qtyLbl":""},
+{"nom":"Stationnement interdit","amount":25000,"temps":0,"mode":"fixed","federale":false,"hasRec":false,"hasCmp":false,"qtyLbl":""},
+{"nom":"Téléphone au volant","amount":25000,"temps":0,"mode":"fixed","federale":false,"hasRec":false,"hasCmp":false,"qtyLbl":""},
+{"nom":"Véhicule en mauvais état","amount":25000,"temps":0,"mode":"fixed","federale":false,"hasRec":false,"hasCmp":false,"qtyLbl":""},
+{"nom":"Présence pietonne / véhicule inadapté sur route","amount":25000,"temps":0,"mode":"fixed","federale":false,"hasRec":false,"hasCmp":false,"qtyLbl":""},
+{"nom":"Graffitis / Tag (dégradation de biens publics ou privés)","amount":25000,"temps":0,"mode":"fixed","federale":false,"hasRec":false,"hasCmp":false,"qtyLbl":""},
+{"nom":"Conduite hors route / hors piste avec véhicule inadapté","amount":25000,"temps":0,"mode":"fixed","federale":false,"hasRec":false,"hasCmp":false,"qtyLbl":""},
+{"nom":"Conduite sans casque","amount":25000,"temps":0,"mode":"fixed","federale":false,"hasRec":false,"hasCmp":false,"qtyLbl":""},
+{"nom":"Conduite à contre-sens","amount":25000,"temps":0,"mode":"fixed","federale":false,"hasRec":false,"hasCmp":false,"qtyLbl":""},
+{"nom":"Conduite dangereuse","amount":50000,"temps":0,"mode":"fixed","federale":false,"hasRec":false,"hasCmp":false,"qtyLbl":""},
+{"nom":"Non respect d'un feu rouge","amount":25000,"temps":0,"mode":"fixed","federale":false,"hasRec":false,"hasCmp":false,"qtyLbl":""},
+{"nom":"Non respect d'un véhicule prioritaire","amount":25000,"temps":0,"mode":"fixed","federale":false,"hasRec":false,"hasCmp":false,"qtyLbl":""},
+{"nom":"Excès de vitesse de +10 à -50km/h","amount":50000,"temps":0,"mode":"fixed","federale":false,"hasRec":false,"hasCmp":false,"qtyLbl":""},
+{"nom":"Excès de vitesse de +50 à -100km/h","amount":75000,"temps":0,"mode":"fixed","federale":false,"hasRec":false,"hasCmp":false,"qtyLbl":""},
+{"nom":"Pollution sonore (échappement trop bruyant)","amount":50000,"temps":0,"mode":"fixed","federale":false,"hasRec":false,"hasCmp":false,"qtyLbl":""},
+{"nom":"Dissimulation du visage sur l'espace public","amount":75000,"temps":0,"mode":"fixed","federale":false,"hasRec":false,"hasCmp":false,"qtyLbl":""},
+{"nom":"Port d'un casque (hors moto)","amount":75000,"temps":0,"mode":"fixed","federale":false,"hasRec":false,"hasCmp":false,"qtyLbl":""},
+{"nom":"Port d'un gilet pare-balles","amount":75000,"temps":0,"mode":"fixed","federale":false,"hasRec":false,"hasCmp":false,"qtyLbl":""},
+{"nom":"Insultes envers un civil","amount":25000,"temps":0,"mode":"fixed","federale":false,"hasRec":false,"hasCmp":false,"qtyLbl":""},
+{"nom":"Non présentation d'une pièce d'identité","amount":50000,"temps":0,"mode":"fixed","federale":false,"hasRec":false,"hasCmp":false,"qtyLbl":""},
+{"nom":"Conduite sans permis","amount":75000,"temps":700,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":false,"qtyLbl":""},
+{"nom":"Vol de véhicule","amount":75000,"temps":500,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Vol de véhicule de fonction","amount":75000,"temps":700,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Excès de très grande vitesse (+100km/h)","amount":100000,"temps":700,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":false,"qtyLbl":""},
+{"nom":"Délit de fuite","amount":75000,"temps":500,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Refus d'obtempérer","amount":75000,"temps":900,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":false,"qtyLbl":""},
+{"nom":"Possession d'un dispositif anti radars (brouilleur)","amount":100000,"temps":700,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":false,"qtyLbl":""},
+{"nom":"Entrave / Occupation illégale du circuit aérien","amount":100000,"temps":500,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":false,"qtyLbl":""},
+{"nom":"Occupation illégale de l'espace public","amount":50000,"temps":300,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":false,"qtyLbl":""},
+{"nom":"Arme blanche sortie en public","amount":50000,"temps":500,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":false,"qtyLbl":""},
+{"nom":"Arme létale sortie en public","amount":100000,"temps":500,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":false,"qtyLbl":""},
+{"nom":"Coups et blessures sur citoyen","amount":50000,"temps":500,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Coups et blessures sur représentant de la Fonction Publique","amount":100000,"temps":600,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Braquage d'ATM","amount":50000,"temps":700,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Braquage sur civil","amount":200000,"temps":1000,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Braquage de supérette","amount":200000,"temps":1000,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Vol à l'arraché","amount":150000,"temps":1000,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Cambriolage","amount":150000,"temps":1000,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Braconnage","amount":50000,"temps":900,"mode":"qty","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":"Quantités d'animaux"},
+{"nom":"Intrusion dans un lieu privé / violation de propriété privée","amount":100000,"temps":1000,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Dégradation de bien Publics (véhicules LSPD/BCSO, EMS, etc...) / Privés","amount":75000,"temps":300,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Entrave au bon fonctionnement d'une entreprise","amount":50000,"temps":600,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":false,"qtyLbl":""},
+{"nom":"Entrave aux services publics en fonction","amount":75000,"temps":600,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":false,"qtyLbl":""},
+{"nom":"Mise en danger de la vie d'autrui","amount":25000,"temps":500,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":false,"qtyLbl":""},
+{"nom":"Organisation d'une manifestation illégale","amount":50000,"temps":600,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":false,"qtyLbl":""},
+{"nom":"Participation à une manifestation illégale","amount":50000,"temps":700,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":false,"qtyLbl":""},
+{"nom":"Possession de biens servant à des actes illégaux","amount":25000,"temps":600,"mode":"qty","federale":false,"hasRec":true,"hasCmp":false,"qtyLbl":"Quantités de bien"},
+{"nom":"Possession d'arme blanche illégale","amount":50000,"temps":600,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":false,"qtyLbl":""},
+{"nom":"Utilisation d'une arme létale à mauvais escient","amount":100000,"temps":700,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":false,"qtyLbl":""},
+{"nom":"Possession d'arme illégale de catégorie 1","amount":100000,"temps":700,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":false,"qtyLbl":""},
+{"nom":"Possession d'arme illégale de catégorie 2","amount":200000,"temps":1000,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":false,"qtyLbl":""},
+{"nom":"Possession de produits servant à la fabrication de drogues","amount":4000,"temps":700,"mode":"qty","federale":false,"hasRec":true,"hasCmp":false,"qtyLbl":"Quantités de produit"},
+{"nom":"Possession de Weed","amount":14000,"temps":900,"mode":"qty","federale":false,"hasRec":true,"hasCmp":false,"qtyLbl":"Quantités de drogue"},
+{"nom":"Possession de Coke","amount":16000,"temps":1400,"mode":"qty","federale":false,"hasRec":true,"hasCmp":false,"qtyLbl":"Quantité"},
+{"nom":"Possession d'Opium","amount":18000,"temps":1000,"mode":"qty","federale":false,"hasRec":true,"hasCmp":false,"qtyLbl":"Quantité"},
+{"nom":"Possession de Meth","amount":20000,"temps":1200,"mode":"qty","federale":false,"hasRec":true,"hasCmp":false,"qtyLbl":"Quantité"},
+{"nom":"Possession de Kétamine","amount":22000,"temps":1200,"mode":"qty","federale":false,"hasRec":true,"hasCmp":false,"qtyLbl":"Quantité"},
+{"nom":"Possession de Fentanyl","amount":24000,"temps":1200,"mode":"qty","federale":false,"hasRec":true,"hasCmp":false,"qtyLbl":"Quantité"},
+{"nom":"Possession de silure","amount":10000,"temps":600,"mode":"qty","federale":false,"hasRec":true,"hasCmp":false,"qtyLbl":"Quantité"},
+{"nom":"Possession de brochet","amount":12000,"temps":700,"mode":"qty","federale":false,"hasRec":true,"hasCmp":false,"qtyLbl":"Quantité"},
+{"nom":"Possession de tortue verte","amount":14000,"temps":800,"mode":"qty","federale":false,"hasRec":true,"hasCmp":false,"qtyLbl":"Quantité"},
+{"nom":"Possession de carpe koï","amount":16000,"temps":900,"mode":"qty","federale":false,"hasRec":true,"hasCmp":false,"qtyLbl":"Quantité"},
+{"nom":"Possession de Hansk le gros thon rouge","amount":18000,"temps":1200,"mode":"qty","federale":false,"hasRec":true,"hasCmp":false,"qtyLbl":"Quantité"},
+{"nom":"Possession de métaux illégaux","amount":5000,"temps":900,"mode":"qty","federale":false,"hasRec":true,"hasCmp":false,"qtyLbl":"Quantité"},
+{"nom":"Usurpation d'identité / profession","amount":150000,"temps":600,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Harcèlement","amount":100000,"temps":300,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Racisme / Homophobie / Sexisme","amount":100000,"temps":500,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Attentat à la pudeur / Nudité","amount":100000,"temps":300,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Arnaque de moins de 500 000","amount":100000,"temps":700,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Tentative de corruption","amount":100000,"temps":700,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Outrage à un représentant de l'État","amount":100000,"temps":700,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Non respect d'une décision de justice","amount":100000,"temps":600,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Violence conjugale","amount":100000,"temps":900,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Falsification / Non établissement / non archivage de Contrat de Travail","amount":100000,"temps":300,"mode":"qty","federale":false,"hasRec":false,"hasCmp":false,"qtyLbl":"Nombre de contrats"},
+{"nom":"Abus publicitaire","amount":10000,"temps":0,"mode":"qty","federale":false,"hasRec":false,"hasCmp":false,"qtyLbl":"Nombre de pubs"},
+{"nom":"Refus de transmission de comptabilité / liste des employés au bureau du Gouverneur","amount":1000000,"temps":0,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":false,"qtyLbl":""},
+{"nom":"Licenciement abusif","amount":1000000,"temps":0,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":false,"qtyLbl":""},
+{"nom":"Abus de pouvoir","amount":100000,"temps":900,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Menaces à un représentant de l'État","amount":100000,"temps":900,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Blanchiment d'argent","amount":350000,"temps":1600,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Attaque d'un convoi Bobcat","amount":400000,"temps":1400,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Braquage de conteneur","amount":300000,"temps":1500,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Braquage Galerie d'art","amount":400000,"temps":1800,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Braquage Bijouterie","amount":500000,"temps":1800,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Entrave ou obstruction à la justice","amount":200000,"temps":900,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Possession d'argent sale","amount":0.75,"temps":1600,"mode":"percent","federale":false,"hasRec":false,"hasCmp":false,"qtyLbl":"Montant argent sale (> 100 000)"},
+{"nom":"Vente de drogue","amount":200000,"temps":1800,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Participation à une fusillade","amount":150000,"temps":1200,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Possession d'arme légale sans PPA","amount":200000,"temps":2100,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Possession d'arme illégale de catégorie 3","amount":300000,"temps":2700,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Non présentation à une convocation de justice","amount":50000,"temps":2300,"mode":"qty","federale":false,"hasRec":false,"hasCmp":false,"qtyLbl":"Nb jours de non présentation"},
+{"nom":"Trafic de stupéfiants","amount":200000,"temps":2500,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Association de malfaiteurs","amount":200000,"temps":2500,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"hasOrg":true,"qtyLbl":""},
+{"nom":"Corruption","amount":200000,"temps":2500,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Homicide involontaire","amount":200000,"temps":1000,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Arnaque d'une valeur de plus de 500 000","amount":500000,"temps":2000,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Port illégal d'un uniforme des services publics (EMS, LSPD/BCSO, etc...)","amount":450000,"temps":1800,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Intrusion dans un complexe gouvernemental","amount":300000,"temps":2500,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Non assistance à personne à danger","amount":200000,"temps":1800,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Tentative d'évasion","amount":300000,"temps":2100,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Attouchement sexuel non consenti","amount":300000,"temps":2800,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Destruction / Dissimulation de preuve(s)","amount":300000,"temps":2700,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Cavale","amount":30000,"temps":2000,"mode":"qty","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":"Nb de jour(s)"},
+{"nom":"Séquestration","amount":50000,"temps":2500,"mode":"qty","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":"Nb de personne(s)"},
+{"nom":"Évasion / organisation d'évasion","amount":300000,"temps":3200,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Braquage de Fleeca","amount":500000,"temps":1800,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Braquage de Pacific","amount":1000000,"temps":2100,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Attaque d'un convoi LSPD/BCSO","amount":800000,"temps":1900,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Tentative de prise d'otage sur civil","amount":200000,"temps":1200,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Tentative de prise d'otage sur représentant de l'État","amount":250000,"temps":1800,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Prise d'otage sur civil","amount":300000,"temps":2500,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Prise d'otage sur représentant de l'État","amount":350000,"temps":2800,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Tentative d'homicide sur civil","amount":300000,"temps":2700,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Tentative d'homicide sur représentant de l'État","amount":350000,"temps":2800,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Homicide sur civil","amount":400000,"temps":3400,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Homicide sur représentant de l'État","amount":450000,"temps":3600,"mode":"fixed","federale":false,"hasRec":true,"hasCmp":true,"qtyLbl":""},
+{"nom":"Attentat / Tentative d'attentat","amount":1000000,"temps":0,"mode":"fixed","federale":true,"hasRec":false,"hasCmp":false,"qtyLbl":""},
+{"nom":"Prise d'otage sur le/la Gouverneur(e) et son Adjoint","amount":750000,"temps":0,"mode":"fixed","federale":true,"hasRec":false,"hasCmp":false,"qtyLbl":""},
+{"nom":"Tentative d'homicide sur le/la Gouverneur(e) et son Adjoint","amount":1500000,"temps":0,"mode":"fixed","federale":true,"hasRec":false,"hasCmp":false,"qtyLbl":""},
+{"nom":"Homicide sur le/la Gouverneur(e) et son Adjoint","amount":3000000,"temps":0,"mode":"fixed","federale":true,"hasRec":false,"hasCmp":false,"qtyLbl":""}
+];
+const USM_AMENDE_CAP = 8000000;
+const USM_TIG_CAP = 3600;
+const USM_MIRANDA = `Si vous renoncez à ce droit, tout ce que vous direz pourra être et sera utilisé contre vous devant une cour de justice. Vous avez le droit à un avocat et d'avoir un avocat présent lors de l'interrogatoire. Si vous n'en avez pas les moyens, un avocat vous sera fourni gratuitement. Durant chaque interrogatoire, vous pourrez décider à n'importe quel moment d'exercer ces droits, de ne répondre à aucune question ou de ne faire aucune déposition. Vous avez également le droit à des soins médicaux, à boire et à manger.
+Avez-vous bien compris vos droits ?`;
+let procState = { tab:'mandat', search:'', entries:{}, mirandaAck:false, collapsed:{contravention:true,mineur:true,majeur:true,crime:true} };
+function procCategory(o){ if(o.federale) return { key:'federal', label:'🚨 Fédéral', color:'var(--danger)'}; if(o.temps===0) return {key:'contravention', label:'🚗 Contraventions', color:'var(--blue)'}; if(o.temps<=900) return {key:'mineur', label:'⚠️ Délits mineurs', color:'var(--beige)'}; if(o.temps<=1800) return {key:'majeur', label:'🔥 Délits majeurs', color:'var(--orange)'}; return {key:'crime', label:'☠️ Crimes', color:'var(--danger)'}; }
+const PROC_CAT_ORDER=['contravention','mineur','majeur','crime','federal'];
+function procFmtMoney(n){ return new Intl.NumberFormat('fr-FR').format(Math.round(n)) + ' $'; }
+function procFmtTime(s){ if(!s||s<=0) return '0 seconde'; return `${s} secondes`; }
+function procShowMiranda(){ const timeParts = new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()); const hour = timeParts.find(part=>part.type==='hour').value; const minute = timeParts.find(part=>part.type==='minute').value; document.getElementById('miranda-text').textContent = `Monsieur « X », il est actuellement ${hour}h${minute}, vous avez le droit de garder le silence. ${USM_MIRANDA}`; document.getElementById('miranda-modal').style.display = 'flex'; }
+function closeMirandaModal(){ document.getElementById('miranda-modal').style.display = 'none'; }
+function procGetSeverityRank(o){ const c=procCategory(o).key; return c==='federal'?5:c==='crime'?4:c==='majeur'?3:c==='mineur'?2:1; }
+function procGetMostSeriousSelected(entries){ if(!entries.length) return null; return entries.reduce((best,{o})=>{ const rank = procGetSeverityRank(o); const bestRank = procGetSeverityRank(best.o); if(rank>bestRank || (rank===bestRank && (o.temps>best.o.temps || (o.temps===best.o.temps && o.amount>best.o.amount)))) return {o}; return best; }).o; }
+function procSetTab(t){ if(t!=='mandat'&&t!=='casier')return; procState.tab=t; procRenderList(); procRenderPanel(); updateTabButtons(); }
+function procHighlightMatch(value,query){
+    const text=String(value);
+    if(!query)return esc(text);
+    const pattern=new RegExp(String(query).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');
+    let result='',lastIndex=0,match;
+    while((match=pattern.exec(text))!==null){
+        result+=esc(text.slice(lastIndex,match.index))+'<mark class="search-match">'+esc(match[0])+'</mark>';
+        lastIndex=pattern.lastIndex;
+    }
+    return result+esc(text.slice(lastIndex));
+}
+function procSearch(v){
+    const value=String(v||'');
+    procState.search=value.toLowerCase();
+    const clearButton=document.getElementById('proc-search-clear');
+    if(clearButton)clearButton.hidden=!value;
+    procRenderList();
+}
+function procClearSearch(){
+    const input=document.getElementById('proc-search');
+    if(!input)return;
+    input.value='';
+    procSearch('');
+    input.focus({preventScroll:true});
+}
+function procHandleSearchKeydown(event,input){
+    if(event.key==='Enter'){
+        event.preventDefault();
+        procSearch(input.value);
+    }else if(event.key==='Escape'){
+        event.preventDefault();
+        procClearSearch();
+    }
+}
+function procReset(){ procState.entries={}; procRenderList(); procRenderPanel(); }
+function procToggleCat(k){ procState.collapsed[k]=!procState.collapsed[k]; procRenderList(); }
+let procLastToggled=null;
+function procToggle(idx,on){
+    if(on)procState.entries[idx]=procState.entries[idx]||{on:true,mode:'normal',qty:'',groupName:''};
+    else delete procState.entries[idx];
+    if(procState.entries[idx])procState.entries[idx].on=on;
+    procLastToggled={idx,on};
+    procRenderList();
+    procEnhanceList();
+    procLastToggled=null;
+    procRenderPanel();
+}
+function procSetMode(idx,m){ if(procState.entries[idx]){ procState.entries[idx].mode=m; procRenderPanel(); }}
+function procSetQty(idx,v){ if(procState.entries[idx]){ procState.entries[idx].qty=v; procRenderPanel(); }}
+function procSetGroupName(idx,v){ if(procState.entries[idx]){ procState.entries[idx].groupName=v; procRenderPanel(); }}
+function procComputeEntry(o,e){ let qty=parseFloat(e.qty)||0; let base=0; if(o.mode==='fixed') base=o.amount; else if(o.mode==='qty') base=o.amount*qty; else if(o.mode==='percent') base=o.amount*qty; let temps=o.temps; let mult=1; if(e.mode==='recidive') mult=2; else if(e.mode==='complicite') mult=0.5; return { amende: base*mult, temps: Math.min(temps*mult,USM_TIG_CAP), federale:o.federale }; }
+function procRenderList(){ const list=document.getElementById('proc-list'); if(!list)return; const q=procState.search; const filtered=USM_OFFENSES.map((o,idx)=>({o,idx})).filter(({o})=>!q||o.nom.toLowerCase().includes(q)); if(!filtered.length){ list.innerHTML='<div style="padding:40px;text-align:center;color:var(--text-muted);">Aucune infraction trouvée</div>'; return; } const groups={}; filtered.forEach(({o,idx})=>{ const c=procCategory(o); groups[c.key]=groups[c.key]||{cat:c,items:[]}; groups[c.key].items.push({o,idx}); }); const renderItem=({o,idx})=>{ const e=procState.entries[idx]||{}; const isOn=!!e.on; const mode=e.mode||'normal'; const qty=e.qty||''; const groupName=e.groupName||''; const amountDisplay=o.federale?procFmtMoney(o.amount):(o.mode==='qty'?procFmtMoney(o.amount)+' × qté':(o.mode==='percent'?'75% montant saisi':procFmtMoney(o.amount))); const tempsDisplay=o.federale?'🚨 Fédérale':(o.temps>0?procFmtTime(o.temps):'—'); const needQty=o.mode==='qty'||o.mode==='percent'; const qtyLbl=o.qtyLbl||'Quantité'; const needsOrg=o.hasOrg; return `<div class="table-row" style="${isOn?'background:rgba(245,200,66,0.06);':''}"><input type="checkbox" ${isOn?'checked':''} onchange="procToggle(${idx},this.checked)"><label><div style="font-weight:600;color:var(--text);">${esc(o.nom)}</div><div class="meta">💰 ${amountDisplay} · ⏱️ ${tempsDisplay}</div></label>${isOn?`<div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;min-width:220px;">${needQty?`<input type="number" min="0" value="${esc(qty)}" placeholder="${esc(qtyLbl)}" oninput="procSetQty(${idx},this.value)" style="width:100px;">`:''}${needsOrg?`<input type="text" value="${esc(groupName)}" placeholder="Nom du groupe" oninput="procSetGroupName(${idx},this.value)" style="width:140px;">`:''}<select onchange="procSetMode(${idx},this.value)" style="min-width:120px;"><option value="normal" ${mode==='normal'?'selected':''}>Normal</option>${o.hasRec?`<option value="recidive" ${mode==='recidive'?'selected':''}>Récidive ×2</option>`:''}${o.hasCmp?`<option value="complicite" ${mode==='complicite'?'selected':''}>Complicité ×0,5</option>`:''}</select></div>`:''}</div>`; }; const html = PROC_CAT_ORDER.map(k=>{ const g=groups[k]; if(!g) return ''; const collapsed=!!procState.collapsed[k] && !q; const count=g.items.length; const selCount=g.items.filter(({idx})=>procState.entries[idx]?.on).length; return `<div style="margin-bottom:8px;"><div class="collapse-header" onclick="procToggleCat('${k}')" style="border-left:4px solid ${g.cat.color};"><div class="category-title" style="color:${g.cat.color};">${g.cat.label} · ${count}</div><div style="display:flex;align-items:center;gap:8px;"><span class="badge badge-gold">${selCount} sél.</span><span>${collapsed?'▸':'▾'}</span></div></div>${collapsed?'':g.items.map(renderItem).join('')}</div>`; }).join(''); list.innerHTML = html; }
+function procRenderPanel(){
+    const panel=document.getElementById('proc-panel');
+    if(!panel)return;
+    const entries=Object.entries(procState.entries)
+        .map(([idx,e])=>({o:USM_OFFENSES[idx],e,idx:+idx}))
+        .filter(x=>x.o&&x.e.on);
+    let totalAmende=0,maxTemps=0,federale=false;
+    const selectedLines=entries.map(({o,e})=>{
+        const c=procComputeEntry(o,e);
+        totalAmende+=c.amende;
+        if(c.temps>maxTemps)maxTemps=c.temps;
+        if(c.federale)federale=true;
+        const tag=e.mode==='recidive'?' (Récidive)':e.mode==='complicite'?' (Complicité)':'';
+        const qtyTag=(o.mode==='qty'||o.mode==='percent')&&e.qty?` ×${e.qty}`:'';
+        const orgTag=o.hasOrg&&e.groupName?` (${e.groupName.trim()})`:'';
+        return `- ${o.nom}${qtyTag}${orgTag}${tag}`;
+    });
+    const capped=Math.min(totalAmende,USM_AMENDE_CAP);
+    const wasCapped=totalAmende>USM_AMENDE_CAP;
+    const headerMotif=procState.tab==='mandat'?"🗃️ Motifs du mandat :":"🗃️ Motifs d'arrestation :";
+    const motifsList=selectedLines.length?selectedLines.join('\n'):'(aucune infraction sélectionnée)';
+    const mostSerious=procGetMostSeriousSelected(entries);
+    const motifValue=mostSerious?mostSerious.nom:'(Aucune infraction sélectionnée)';
+    const tigLine=federale?'🚨 Statut : Fédérale':`⏱️ TIG (le plus élevé) : ${procFmtTime(maxTemps)}`;
+    const amendeLine=`💰 Amende totale : ${procFmtMoney(capped)}${wasCapped?` (plafonné à ${procFmtMoney(USM_AMENDE_CAP)})`:''}`;
+    const tigLineSimple=federale?'🚨 Fédérale':`${maxTemps}`;
+    const amendeLineSimple=`${procFmtMoney(capped).replace(' $','')}`;
+    const fullClipboard=[headerMotif,'',motifsList,'',amendeLine,tigLine].join('\n');
+    const reducedClipboard=[headerMotif,'',motifsList].join('\n');
+    const copyText=procState.tab==='casier'?reducedClipboard:fullClipboard;
+    panel.innerHTML=`<div class="panel-group"><div class="panel-group-title">📊 RÉSULTAT</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border2);"><span style="color:var(--text-muted);font-size:12px;">Infractions</span><strong>${entries.length}</strong></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border2);"><span style="color:var(--text-muted);font-size:12px;">Amende</span><strong style="color:${wasCapped?'var(--orange)':'var(--beige)'};">${procFmtMoney(capped)}${wasCapped?' ⚠️':''}</strong></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;"><span style="color:var(--text-muted);font-size:12px;">TIG max</span><strong style="color:${federale?'var(--danger)':'var(--text)'};">${federale?'🚨 Fédérale':procFmtTime(maxTemps)}</strong></div>
+    </div>${procState.tab==='mandat'?`<div class="panel-group"><div class="panel-group-title">📝 Motif</div><button class="btn btn-gold btn-sm" onclick="procCopy('proc-motif-output')">📋 Copier</button><input type="text" id="proc-motif-output" readonly value="${esc(motifValue)}"></div>`:''}
+    <div class="panel-group"><div class="panel-group-title">${procState.tab==='casier'?'📋 COPIER / COLLER':'📋 COPIER LE TEXTE'}</div><button class="btn btn-gold btn-sm" onclick="procCopy('proc-output')">📋 Copier</button><textarea id="proc-output" readonly>${esc(copyText)}</textarea></div>${procState.tab==='casier'?`<div class="panel-group"><div class="panel-group-title">⏱️ TIG</div><button class="btn btn-gold btn-sm" onclick="procCopy('proc-tig-output')">📋 Copier</button><input type="text" id="proc-tig-output" readonly value="${esc(tigLineSimple)}"></div><div class="panel-group"><div class="panel-group-title">💰 Amende</div><button class="btn btn-gold btn-sm" onclick="procCopy('proc-amende-output')">📋 Copier</button><input type="text" id="proc-amende-output" readonly value="${esc(amendeLineSimple)}"></div>`:''}`;
+}
+function procCopy(targetId='proc-output'){
+    const ta=document.getElementById(targetId);
+    if(!ta)return;
+    const button=ta.parentElement&&ta.parentElement.querySelector('button.btn');
+    const showCopied=()=>{
+        if(!button)return;
+        const label=button.dataset.copyOriginal||button.textContent;
+        button.dataset.copyOriginal=label;
+        button.textContent='✓ Copié';
+        if(button.copyFeedbackTimer)window.clearTimeout(button.copyFeedbackTimer);
+        button.copyFeedbackTimer=window.setTimeout(()=>{
+            if(button.isConnected){
+                button.textContent=label;
+                delete button.dataset.copyOriginal;
+            }
+        },1500);
+    };
+    const fallback=()=>{
+        ta.focus({preventScroll:true});
+        ta.select();
+        if(document.execCommand('copy'))showCopied();
+        else customAlert('Copie impossible','La copie a échoué. Veuillez réessayer.');
+    };
+    if(navigator.clipboard&&typeof navigator.clipboard.writeText==='function'){
+        try{
+            const writing=navigator.clipboard.writeText(ta.value);
+            if(writing&&typeof writing.then==='function')writing.then(showCopied,fallback);
+            else showCopied();
+        }catch(error){
+            fallback();
+        }
+    }else{
+        fallback();
+    }
+}
+function updateTabButtons(){ const buttons=document.querySelectorAll('.header .btn, .card .btn'); buttons.forEach(btn=>{ if(btn.textContent.includes('Mandat')){ btn.className = procState.tab==='mandat' ? 'btn btn-gold btn-sm' : 'btn btn-outline btn-sm'; } else if(btn.textContent.includes('Casier')){ btn.className = procState.tab==='casier' ? 'btn btn-gold btn-sm' : 'btn btn-outline btn-sm'; }}); }
+const PROC_SETTINGS_KEY='bcso-procedures.settings.v1';
+let procSettings={sounds:true,snow:true,panelOpacity:80};
+let procAudioContext=null;
+let procSettingsOpener=null;
+let procAudioWarningShown=false;
+let procAudioResumePromise=null;
+let procPendingSoundKind=null;
+let procActiveSound=null;
+function procUpdateSettingsUI(){
+    document.documentElement.style.setProperty('--panel-opacity',procSettings.panelOpacity+'%');
+    const opacityInput=document.getElementById('panel-opacity');
+    const opacityValue=document.getElementById('panel-opacity-value');
+    if(opacityInput)opacityInput.value=String(procSettings.panelOpacity);
+    if(opacityValue)opacityValue.textContent=procSettings.panelOpacity+'%';
+    document.querySelectorAll('[data-sound-option]').forEach(button=>{
+        const active=button.dataset.soundOption===(procSettings.sounds?'on':'off');
+        button.setAttribute('aria-pressed',String(active));
+    });
+    document.querySelectorAll('[data-snow-option]').forEach(button=>{
+        const active=button.dataset.snowOption===(procSettings.snow?'on':'off');
+        button.setAttribute('aria-pressed',String(active));
+    });
+}
+function procSaveSettings(){
+    try{
+        window.localStorage.setItem(PROC_SETTINGS_KEY,JSON.stringify(procSettings));
+    }catch(error){
+        console.error('Impossible de sauvegarder les paramètres BCSO.',error);
+        const status=document.getElementById('settings-status');
+        if(status)status.textContent='La sauvegarde automatique est indisponible dans ce navigateur.';
+    }
+}
+function procLoadSettings(){
+    try{
+        const saved=window.localStorage.getItem(PROC_SETTINGS_KEY);
+        if(saved){
+            const parsed=JSON.parse(saved);
+            if(parsed&&typeof parsed==='object'){
+                if(typeof parsed.sounds==='boolean')procSettings.sounds=parsed.sounds;
+                if(typeof parsed.snow==='boolean')procSettings.snow=parsed.snow;
+                if(typeof parsed.panelOpacity==='number'&&Number.isFinite(parsed.panelOpacity))procSettings.panelOpacity=Math.min(100,Math.max(25,Math.round(parsed.panelOpacity)));
+            }
+        }
+    }catch(error){
+        console.error('Impossible de charger les paramètres BCSO.',error);
+        const status=document.getElementById('settings-status');
+        if(status)status.textContent='Les paramètres enregistrés n’ont pas pu être chargés.';
+    }
+    procUpdateSettingsUI();
+}
+function procSetPanelOpacity(value){
+    const opacity=Number(value);
+    if(!Number.isFinite(opacity))return;
+    procSettings.panelOpacity=Math.min(100,Math.max(25,Math.round(opacity)));
+    procUpdateSettingsUI();
+    procSaveSettings();
+}
+function procResetPanelOpacity(){ procSetPanelOpacity(80); }
+function procSetSnow(enabled){
+    procSettings.snow=!!enabled;
+    procUpdateSettingsUI();
+    procSaveSettings();
+    procUpdateSnow();
+}
+function procUpdateSnow(){
+    const layer=document.getElementById('snow-layer');
+    if(!layer)return;
+    if(!procSettings.snow){
+        layer.textContent='';
+        layer.style.display='none';
+        return;
+    }
+    if(!layer.childElementCount){
+        for(let i=0;i<40;i++){
+            const flake=document.createElement('span');
+            flake.className='snowflake';
+            flake.style.setProperty('--flake-x',Math.random()*100+'%');
+            flake.style.setProperty('--flake-size',(2.5+Math.random()*3)+'px');
+            flake.style.setProperty('--flake-duration',(14+Math.random()*14)+'s');
+            flake.style.setProperty('--flake-delay',(-Math.random()*28)+'s');
+            flake.style.setProperty('--flake-drift',(Math.round(Math.random()*80-40))+'px');
+            layer.appendChild(flake);
+        }
+    }
+    layer.style.display='block';
+}
+function procSetSounds(enabled){
+    procSettings.sounds=!!enabled;
+    if(!procSettings.sounds)procStopInterfaceSound();
+    procUpdateSettingsUI();
+    procSaveSettings();
+}
+function procOpenSettings(){
+    const modal=document.getElementById('settings-modal');
+    if(!modal)return;
+    procSettingsOpener=document.activeElement;
+    modal.style.display='flex';
+    const soundOption=modal.querySelector('[data-sound-option="on"]');
+    if(soundOption)soundOption.focus();
+}
+function procCloseSettings(){
+    const modal=document.getElementById('settings-modal');
+    if(modal)modal.style.display='none';
+    if(procSettingsOpener&&typeof procSettingsOpener.focus==='function')procSettingsOpener.focus();
+    procSettingsOpener=null;
+}
+function procStopInterfaceSound(){
+    procPendingSoundKind=null;
+    if(!procActiveSound||!procAudioContext)return;
+    const active=procActiveSound;
+    const now=procAudioContext.currentTime;
+    active.gain.gain.cancelScheduledValues(now);
+    active.gain.gain.setTargetAtTime(.0001,now,.002);
+    active.oscillator.stop(now+.012);
+    procActiveSound=null;
+}
+function procPlaySoundTone(kind){
+    const context=procAudioContext;
+    if(!context)return;
+    const patterns={
+        'check-on':{wave:'triangle',start:650,end:960,duration:.085,volume:.03},
+        'check-off':{wave:'sine',start:780,end:470,duration:.115,volume:.026},
+        button:{wave:'sine',start:610,end:720,duration:.07,volume:.028},
+        option:{wave:'sine',start:720,end:880,duration:.08,volume:.029},
+        'menu-open':{wave:'triangle',start:480,end:760,duration:.12,volume:.03},
+        'menu-close':{wave:'triangle',start:760,end:470,duration:.11,volume:.027},
+        empty:{wave:'sine',start:430,end:390,duration:.05,volume:.014}
+    };
+    const pattern=patterns[kind]||patterns.button;
+    procStopInterfaceSound();
+    const oscillator=context.createOscillator();
+    const gain=context.createGain();
+    const start=context.currentTime+.014;
+    oscillator.type=pattern.wave;
+    oscillator.frequency.setValueAtTime(pattern.start,start);
+    oscillator.frequency.linearRampToValueAtTime(pattern.end,start+pattern.duration*.78);
+    gain.gain.setValueAtTime(.0001,start);
+    gain.gain.exponentialRampToValueAtTime(pattern.volume,start+.009);
+    gain.gain.exponentialRampToValueAtTime(.0001,start+pattern.duration);
+    oscillator.connect(gain);
+    gain.connect(context.destination);
+    oscillator.onended=()=>{
+        oscillator.disconnect();
+        gain.disconnect();
+        if(procActiveSound&&procActiveSound.oscillator===oscillator)procActiveSound=null;
+    };
+    oscillator.start(start);
+    oscillator.stop(start+pattern.duration+.005);
+    procActiveSound={oscillator,gain};
+}
+function procPlayInterfaceSound(kind){
+    if(!procSettings.sounds)return;
+    const AudioContextConstructor=window.AudioContext||window.webkitAudioContext;
+    if(!AudioContextConstructor){
+        if(!procAudioWarningShown){
+            console.error('Les sons d’interface ne sont pas pris en charge par ce navigateur.');
+            procAudioWarningShown=true;
+        }
+        return;
+    }
+    try{
+        if(!procAudioContext)procAudioContext=new AudioContextConstructor();
+        if(procAudioContext.state==='suspended'){
+            procPendingSoundKind=kind;
+            if(!procAudioResumePromise){
+                procAudioResumePromise=procAudioContext.resume().then(()=>{
+                    procAudioResumePromise=null;
+                    const pending=procPendingSoundKind;
+                    procPendingSoundKind=null;
+                    if(pending&&procSettings.sounds)procPlaySoundTone(pending);
+                }).catch(error=>{
+                    procAudioResumePromise=null;
+                    procPendingSoundKind=null;
+                    console.error('Impossible d’activer les sons d’interface.',error);
+                });
+            }
+        }else{
+            procPlaySoundTone(kind);
+        }
+    }catch(error){
+        console.error('Impossible de jouer le son d’interface.',error);
+    }
+}
+function procHandleInterfaceClick(event){
+    if(!procSettings.sounds||!event.target.closest)return;
+    const target=event.target;
+    const explicitSound=target.closest('[data-sound]');
+    if(explicitSound){
+        if(explicitSound.dataset.sound!=='mute')procPlayInterfaceSound(explicitSound.dataset.sound);
+        return;
+    }
+    const category=target.closest('.collapse-header');
+    if(category){
+        procPlayInterfaceSound(category.getAttribute('aria-expanded')==='true'?'menu-close':'menu-open');
+        return;
+    }
+    if(target.closest('button')){
+        procPlayInterfaceSound('button');
+        return;
+    }
+    if(target.closest('input, textarea, select, label'))return;
+    const modal=target.closest('.modal');
+    if(modal){
+        if(target===modal&&modal.id==='settings-modal')procPlayInterfaceSound('menu-close');
+        else if(target===modal&&modal.id==='miranda-modal')procPlayInterfaceSound('empty');
+        return;
+    }
+    procPlayInterfaceSound('empty');
+}
+function procHandleInterfaceChange(event){
+    if(!procSettings.sounds||!event.target.matches)return;
+    if(event.target.matches('input[type="checkbox"]')){
+        procPlayInterfaceSound(event.target.checked?'check-on':'check-off');
+    }else if(event.target.matches('select')){
+        procPlayInterfaceSound('option');
+    }
+}
+function procInitSettingsInteractions(){
+    const modal=document.getElementById('settings-modal');
+    if(!modal||modal.dataset.interactionsReady)return;
+    modal.addEventListener('click',event=>{
+        if(event.target===modal)procCloseSettings();
+    });
+    document.addEventListener('keydown',event=>{
+        if(event.key==='Escape'&&modal.style.display==='flex'){
+            procPlayInterfaceSound('menu-close');
+            procCloseSettings();
+        }
+    });
+    document.addEventListener('click',procHandleInterfaceClick,true);
+    document.addEventListener('change',procHandleInterfaceChange,true);
+    modal.dataset.interactionsReady='true';
+}
+function procEnhanceList(){
+    const list=document.getElementById('proc-list');
+    if(!list)return;
+    if(!list.querySelector('.table-row')){
+        if(procState.search&&!list.querySelector('.search-empty')){
+            list.innerHTML='<div class="search-empty" role="status" aria-live="polite"><span class="search-empty-icon" aria-hidden="true">⌕</span><strong>Aucune infraction trouvée</strong><span>Essayez un autre terme de recherche.</span></div>';
+        }
+        return;
+    }
+    Array.prototype.forEach.call(list.children,group=>{
+        const header=group.children[0];
+        if(!header||!header.classList.contains('collapse-header'))return;
+        const match=(header.getAttribute('onclick')||'').match(/procToggleCat\('([^']+)'\)/);
+        if(!match)return;
+        const key=match[1];
+        const categoryTitle=header.querySelector('.category-title');
+        const categoryColor=categoryTitle?categoryTitle.style.color:'var(--beige)';
+        group.classList.add('category-group');
+        group.dataset.category=key;
+        header.setAttribute('role','button');
+        header.setAttribute('tabindex','0');
+        header.setAttribute('aria-controls','proc-category-'+key);
+        const expanded=!procState.collapsed[key]||!!procState.search;
+        header.setAttribute('aria-expanded',String(expanded));
+        if(procLastToggled&&procCategory(USM_OFFENSES[procLastToggled.idx]).key===key&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+            const countBadge=header.querySelector('.badge-gold');
+            if(countBadge){
+                countBadge.classList.add('selection-count-bounce');
+                countBadge.addEventListener('animationend',event=>{
+                    if(event.animationName==='selection-count-bounce')countBadge.classList.remove('selection-count-bounce');
+                });
+            }
+        }
+        const arrow=header.lastElementChild&&header.lastElementChild.lastElementChild;
+        if(arrow){
+            arrow.classList.add('category-chevron');
+            arrow.textContent='▸';
+        }
+        if(!header.dataset.keyboardReady){
+            header.addEventListener('keydown',event=>{
+                if(event.key==='Enter'||event.key===' '){
+                    event.preventDefault();
+                    procToggleCat(key);
+                }
+            });
+            header.dataset.keyboardReady='true';
+        }
+        if(!group.querySelector('.category-items')){
+            const items=document.createElement('div');
+            const inner=document.createElement('div');
+            items.className='category-items';
+            inner.className='category-items-inner';
+            inner.id='proc-category-'+key;
+            while(group.children.length>1)inner.appendChild(group.children[1]);
+            items.appendChild(inner);
+            group.appendChild(items);
+        }
+        group.querySelectorAll('.table-row').forEach((row,index)=>{
+            const checkbox=row.querySelector('input[type=checkbox]');
+            const label=row.querySelector('label');
+            if(checkbox&&label){
+                row.style.setProperty('--offense-category-color',categoryColor);
+                row.style.setProperty('--category-stagger',Math.min(index*8,120)+'ms');
+                row.classList.toggle('search-result-enter',!!procState.search);
+                checkbox.id='proc-'+key+'-offense-'+index;
+                label.htmlFor=checkbox.id;
+                const name=label.firstElementChild;
+                if(name)name.innerHTML=procHighlightMatch(name.textContent,procState.search);
+                row.classList.toggle('is-selected',checkbox.checked);
+                const toggleMatch=(checkbox.getAttribute('onchange')||'').match(/procToggle\((\d+),this\.checked\)/);
+                if(procLastToggled&&toggleMatch&&Number(toggleMatch[1])===procLastToggled.idx&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+                    row.classList.add(procLastToggled.on?'is-selecting':'is-deselecting');
+                }
+                if(!row.dataset.interactionsReady){
+                    row.addEventListener('click',event=>{
+                        if(event.target.closest('input,select,button,textarea,a,label'))return;
+                        checkbox.checked=!checkbox.checked;
+                        checkbox.dispatchEvent(new Event('change',{bubbles:true}));
+                    });
+                    row.addEventListener('keydown',event=>{
+                        if(event.target===checkbox&&event.key==='Enter'){
+                            event.preventDefault();
+                            checkbox.checked=!checkbox.checked;
+                            checkbox.dispatchEvent(new Event('change',{bubbles:true}));
+                        }
+                    });
+                    row.addEventListener('animationend',event=>{
+                        if(event.target===row&&(event.animationName==='offense-select'||event.animationName==='offense-deselect')){
+                            row.classList.remove('is-selecting','is-deselecting');
+                        }
+                    });
+                    row.dataset.interactionsReady='true';
+                }
+            }
+        });
+        const inner=group.querySelector('.category-items-inner');
+        if(inner){
+            inner.inert=!expanded;
+            inner.setAttribute('aria-hidden',String(!expanded));
+        }
+        group.classList.toggle('is-collapsed',!expanded);
+    });
+}
+let procListObserver;
+function procToggleCat(k){
+    procState.collapsed[k]=!procState.collapsed[k];
+    if(procState.search)return;
+    const group=document.querySelector('#proc-list [data-category="'+k+'"]');
+    const collapsed=!!procState.collapsed[k];
+    if(!group||(!collapsed&&!group.querySelector('.category-items-inner .table-row'))){
+        procRenderList();
+        procEnhanceList();
+        if(!collapsed){
+            const opened=document.querySelector('#proc-list [data-category="'+k+'"]');
+            if(opened){
+                opened.classList.add('is-opening');
+                setTimeout(()=>opened.classList.remove('is-opening'),260);
+            }
+        }
+        return;
+    }
+    group.classList.toggle('is-collapsed',collapsed);
+    const inner=group.querySelector('.category-items-inner');
+    if(inner){
+        inner.inert=collapsed;
+        inner.setAttribute('aria-hidden',String(collapsed));
+    }
+    const header=group.children[0];
+    header.setAttribute('aria-expanded',String(!collapsed));
+    const arrow=header.querySelector('.category-chevron');
+    if(arrow)arrow.textContent='▸';
+}
+function initProcedures(){
+    procLoadSettings();
+    procUpdateSnow();
+    procInitSettingsInteractions();
+    updateBcsoClock();
+    window.setInterval(updateBcsoClock,1000);
+    const list=document.getElementById('proc-list');
+    if(list&&!procListObserver){
+        procListObserver=new MutationObserver(procEnhanceList);
+        procListObserver.observe(list,{childList:true});
+    }
+    procRenderList();
+    procEnhanceList();
+    procRenderPanel();
+    updateTabButtons();
+}
+function updateBcsoClock(){
+    const now = new Date();
+    document.getElementById('bcso-clock-time').textContent = new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(now);
+    document.getElementById('bcso-clock-date').textContent = new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);
+}
+window.onload = initProcedures;
+</script>
+<div id="miranda-modal" class="modal" style="display:none;">
+  <div class="modal-content">
+    <h2>📜 Droits Miranda</h2>
+    <pre id="miranda-text"></pre>
+    <button class="btn btn-gold" data-sound="menu-close" onclick="closeMirandaModal()">OK</button>
+  </div>
+</div>
+<div id="settings-modal" class="modal" style="display:none;">
+  <div class="modal-content settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="settings-heading">
+      <h2 id="settings-title">⚙️ Paramètres</h2>
+      <button class="btn btn-outline btn-sm" type="button" data-sound="menu-close" aria-label="Fermer les paramètres" onclick="procCloseSettings()">✕</button>
+    </div>
+    <div class="settings-group">
+      <div class="settings-opacity-heading"><label class="settings-label" for="panel-opacity">Opacité des panneaux</label><div class="settings-opacity-actions"><output class="settings-opacity-value" id="panel-opacity-value" for="panel-opacity">80%</output><button class="btn btn-outline btn-sm settings-opacity-reset" type="button" data-sound="option" onclick="procResetPanelOpacity()">Par défaut</button></div></div>
+      <input class="settings-range" id="panel-opacity" type="range" min="25" max="100" step="1" value="80" aria-label="Opacité des panneaux" oninput="procSetPanelOpacity(this.value)">
+      <div class="settings-range-limits" aria-hidden="true"><span>25 %</span><span>100 %</span></div>
+    </div>
+    <div class="settings-group">
+      <span class="settings-label">Effet de neige</span>
+      <div class="settings-options" role="group" aria-label="Activer ou désactiver la neige">
+        <button class="btn btn-outline" type="button" data-sound="option" data-snow-option="on" onclick="procSetSnow(true)">❄️ Neige activée</button>
+        <button class="btn btn-outline" type="button" data-sound="option" data-snow-option="off" onclick="procSetSnow(false)">Neige désactivée</button>
+      </div>
+    </div>
+    <div class="settings-group">
+      <span class="settings-label">Sons d’interface</span>
+      <div class="settings-options" role="group" aria-label="Activer ou désactiver les sons">
+        <button class="btn btn-outline" type="button" data-sound="option" data-sound-option="on" onclick="procSetSounds(true)">🔊 Sons activés</button>
+        <button class="btn btn-outline" type="button" data-sound="mute" data-sound-option="off" onclick="procSetSounds(false)">🔇 Sons désactivés</button>
+      </div>
+    </div>
+    <p id="settings-status" class="settings-status" role="status" aria-live="polite"></p>
+  </div>
+</div>
+</body>
+</html>
